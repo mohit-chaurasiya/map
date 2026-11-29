@@ -18,37 +18,35 @@ const setup = function () {
         title: "Random map",
         fps: 60,
     };
-
-    const mapWidth = 25;
-    const mapHeight = 18;
     const tileSize = 32;
     const sourceSize = 64;
+
+    const mapProp = {
+        mapWidth: 25,
+        mapHeight: 18,
+    };
     initializeWindow(screen);
 
     const tileset = r.LoadTexture("./assests/tileset.png");
-
+    const maps = map.generateMap(mapProp);
     return {
         screen,
         tileset,
-        mapProp: {
-            mapHeight,
-            mapWidth,
-        },
+        mapProp,
         source: {
             sourceSize,
             tileSize,
         },
+        maps,
     };
 };
 const draw = function (world) {
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
 
-    const maps = map.generateMap(world.mapProp);
-
     // console.log(maps);
 
-    map.drawMap(maps, world.mapProp, world.source, world.tileset);
+    map.drawMap(world.maps, world.mapProp, world.source, world.tileset);
 
     r.EndDrawing();
 };

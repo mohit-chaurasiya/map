@@ -1,6 +1,6 @@
+const r = require("raylib");
 const tiles = require("./tiles");
 const { randomChance } = require("./geometry");
-const r = require("raylib");
 
 const createMap = function (map) {
     const { mapHeight, mapWidth } = map;
@@ -19,8 +19,6 @@ const createMap = function (map) {
         object.push(objectRow);
     }
 
-    // console.log(tiles.TILES.GRASS);
-
     return { ground, object };
 };
 
@@ -31,18 +29,21 @@ const generateGrass = function (map, mapProp) {
                 map.ground[row][col] = tiles.TILES.GRASS_DARK;
             }
 
+            console.log(tiles.TILES.GRASS_DARK);
+
             if (randomChance(0.06)) {
                 map.ground[row][col] = tiles.TILES.GRASS_FLOWER;
             }
         }
     }
+
+    // console.log(map.ground);
 };
 
 const generateMap = function (mapProperty) {
     const map = createMap(mapProperty);
 
     generateGrass(map, mapProperty);
-    console.log(map);
 
     return map;
 };
@@ -76,11 +77,11 @@ const drawMap = function (maps, mapProp, source, tileset) {
         }
     }
 
-    // for (let y = 0; y < mapHeight; y++) {
-    //     for (let x = 0; x < mapWidth; x++) {
-    //         drawTile(maps.objects[y][x], x, y, source, tileset);
-    //     }
-    // }
+    for (let y = 0; y < mapHeight; y++) {
+        for (let x = 0; x < mapWidth; x++) {
+            drawTile(maps.object[y][x], x, y, source, tileset);
+        }
+    }
 };
 
 module.exports = {
