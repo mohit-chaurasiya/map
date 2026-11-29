@@ -121,8 +121,6 @@ const generateTrees = function (map, mapProp) {
 const generateDetails = function (map, mapProp) {
     const { mapHeight, mapWidth } = mapProp;
 
-    console.log(map.object[0][0]);
-
     for (let y = 0; y < mapHeight; y++) {
         for (let x = 0; x < mapWidth; x++) {
             if (map.object[y][x] !== null) continue;

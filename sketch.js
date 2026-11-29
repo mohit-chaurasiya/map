@@ -31,9 +31,6 @@ const setup = function () {
 
     let maps = map.generateMap(mapProp);
 
-    if (r.IsKeyPressed(r.KEY_SPACE)) {
-        maps = map.generateMap(mapProp);
-    }
     return {
         screen,
         tileset,
@@ -45,8 +42,16 @@ const setup = function () {
         maps,
     };
 };
+
+const update = function (world) {
+    if (r.IsKeyPressed(r.KEY_SPACE)) {
+        world.maps = map.generateMap(world.mapProp);
+    }
+};
+
 const draw = function (world) {
     const { maps, mapProp, source, tileset } = world;
+
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
 
@@ -63,4 +68,5 @@ module.exports = {
     draw,
     teardown,
     running,
+    update,
 };
