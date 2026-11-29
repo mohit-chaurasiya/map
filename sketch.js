@@ -1,4 +1,5 @@
 const r = require("raylib");
+const map = require("./map");
 
 const running = function () {
     return !r.WindowShouldClose();
@@ -17,17 +18,38 @@ const setup = function () {
         title: "Random map",
         fps: 60,
     };
+
+    const mapWidth = 25;
+    const mapHeight = 18;
+    const tileSize = 32;
+    const sourceSize = 64;
     initializeWindow(screen);
+
+    const tileset = r.LoadTexture("./assests/tileset.png");
 
     return {
         screen,
+        tileset,
+        mapProp: {
+            mapHeight,
+            mapWidth,
+        },
+        source: {
+            sourceSize,
+            tileSize,
+        },
     };
 };
-const draw = function () {
+const draw = function (world) {
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
 
-    r.DrawRectangle(100, 100, 100, 100, r.WHITE);
+    const maps = map.generateMap(world.mapProp);
+
+    // console.log(maps);
+
+    map.drawMap(maps, world.mapProp, world.source, world.tileset);
+
     r.EndDrawing();
 };
 const teardown = function () {
