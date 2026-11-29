@@ -1,6 +1,6 @@
 const r = require("raylib");
 const tiles = require("./tiles");
-const { randomChance } = require("./geometry");
+const { randomChance, randomInteger, calcDistance } = require("./geometry");
 
 const createMap = function (map) {
     const { mapHeight, mapWidth } = map;
@@ -29,21 +29,56 @@ const generateGrass = function (map, mapProp) {
                 map.ground[row][col] = tiles.TILES.GRASS_DARK;
             }
 
-            console.log(tiles.TILES.GRASS_DARK);
-
             if (randomChance(0.06)) {
                 map.ground[row][col] = tiles.TILES.GRASS_FLOWER;
             }
         }
     }
+};
 
-    // console.log(map.ground);
+const isOutOfMap = function (x, y, mapProp) {
+    const { mapHeight, mapWidth } = mapProp;
+    return x < 0 || x >= mapWidth || y < 0 || y >= mapHeight;
+};
+
+const generateWater = function (map, mapProp) {
+    const { mapHeight, mapWidth } = mapProp;
+    const pondNum = 4;
+
+    for (let row = 0; row < pondNum; row++) {
+        const centerX = randomInteger(3, mapWidth - 4);
+        const centerY = randomInteger(3, mapHeight - 4);
+        const radius = randomInteger(2, 4);
+
+        for (let y = centerY - radius - 1; y <= centerY + radius + 1; y++) {
+            for (let x = centerX - radius - 1; x <= centerX + radius + 1; x++) {
+                if (isOutOfMap(x, y, mapProp)) {
+                    continue;
+                }
+
+                const distance = calcDistance(x, centerX, y, centerY);
+
+                const variation = Math.random() * 1.2;
+
+                if (distance <= radius + variation) {
+                    map.ground[y][x] = randomChance(0.5)
+                        ? tiles.TILES.WATER
+                        : tiles.TILES.WATER_ALT;
+
+                    map.object[y][x] = null;
+                } else if (distance <= radius + 1.3) {
+                    map.ground[y][x] = tiles.TILES.SAND;
+                }
+            }
+        }
+    }
 };
 
 const generateMap = function (mapProperty) {
     const map = createMap(mapProperty);
 
     generateGrass(map, mapProperty);
+    generateWater(map, mapProperty);
 
     return map;
 };

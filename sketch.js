@@ -13,8 +13,8 @@ const initializeWindow = function ({ width, height, title, fps }) {
 
 const setup = function () {
     const screen = {
-        width: 500,
-        height: 500,
+        width: 800,
+        height: 550,
         title: "Random map",
         fps: 60,
     };
@@ -28,7 +28,12 @@ const setup = function () {
     initializeWindow(screen);
 
     const tileset = r.LoadTexture("./assests/tileset.png");
-    const maps = map.generateMap(mapProp);
+
+    let maps = map.generateMap(mapProp);
+
+    if (r.IsKeyPressed(r.KEY_SPACE)) {
+        maps = map.generateMap(mapProp);
+    }
     return {
         screen,
         tileset,
@@ -41,12 +46,11 @@ const setup = function () {
     };
 };
 const draw = function (world) {
+    const { maps, mapProp, source, tileset } = world;
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
 
-    // console.log(maps);
-
-    map.drawMap(world.maps, world.mapProp, world.source, world.tileset);
+    map.drawMap(maps, mapProp, source, tileset);
 
     r.EndDrawing();
 };
