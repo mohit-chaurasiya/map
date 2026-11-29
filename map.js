@@ -74,11 +74,56 @@ const generateWater = function (map, mapProp) {
     }
 };
 
+const generateTrees = function (map, mapProp) {
+    const { mapHeight, mapWidth } = mapProp;
+    const treeNum = 9;
+
+    for (let i = 0; i < treeNum; i++) {
+        const centerX = randomInteger(2, mapWidth - 3);
+        const centerY = randomInteger(2, mapHeight - 3);
+
+        const radius = randomInteger(2, 4);
+
+        for (let y = centerY - radius; y <= centerY + radius; y++) {
+            for (let x = centerX - radius; x <= centerX + radius; x++) {
+                if (isOutOfMap(x, y, mapProp)) {
+                    continue;
+                }
+
+                const distance = calcDistance(x, centerX, y, centerY);
+
+                if (distance > radius) continue;
+
+                if (!randomChance(0.65)) continue;
+
+                if (
+                    map.ground[y][x] === tiles.TILES.WATER ||
+                    map.ground[y][x] === tiles.TILES.WATER_ALT ||
+                    map.ground[y][x] === tiles.TILES.SAND
+                ) {
+                    continue;
+                }
+
+                const treeTypes = [
+                    tiles.TILES.TREE,
+                    tiles.TILES.TREE_FLOWER,
+                    tiles.TILES.TREE_ORANGE,
+                    tiles.TILES.PINE_TREE,
+                ];
+
+                map.object[y][x] =
+                    treeTypes[randomInteger(0, treeTypes.length - 1)];
+            }
+        }
+    }
+};
+
 const generateMap = function (mapProperty) {
     const map = createMap(mapProperty);
 
     generateGrass(map, mapProperty);
     generateWater(map, mapProperty);
+    generateTrees(map, mapProperty);
 
     return map;
 };

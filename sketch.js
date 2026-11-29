@@ -13,8 +13,8 @@ const initializeWindow = function ({ width, height, title, fps }) {
 
 const setup = function () {
     const screen = {
-        width: 800,
-        height: 550,
+        width: 1600,
+        height: 1050,
         title: "Random map",
         fps: 60,
     };
@@ -22,8 +22,8 @@ const setup = function () {
     const sourceSize = 64;
 
     const mapProp = {
-        mapWidth: 25,
-        mapHeight: 18,
+        mapWidth: 50,
+        mapHeight: 36,
     };
     initializeWindow(screen);
 
