@@ -1,5 +1,5 @@
 const r = require("raylib");
-const tiles = require("./tiles");
+const { TILES } = require("./tiles");
 const { randomChance, randomInteger, calcDistance } = require("./geometry");
 
 const createMap = function (map) {
@@ -12,7 +12,7 @@ const createMap = function (map) {
         const objectRow = [];
 
         for (let col = 0; col < mapWidth; col++) {
-            groundRow.push(tiles.TILES.GRASS);
+            groundRow.push(TILES.GRASS);
             objectRow.push(null);
         }
         ground.push(groundRow);
@@ -26,11 +26,11 @@ const generateGrass = function (map, mapProp) {
     for (let row = 0; row < mapProp.mapHeight; row++) {
         for (let col = 0; col < mapProp.mapWidth; col++) {
             if (randomChance(0.15)) {
-                map.ground[row][col] = tiles.TILES.GRASS_DARK;
+                map.ground[row][col] = TILES.GRASS_DARK;
             }
 
             if (randomChance(0.06)) {
-                map.ground[row][col] = tiles.TILES.GRASS_FLOWER;
+                map.ground[row][col] = TILES.GRASS_FLOWER;
             }
         }
     }
@@ -62,12 +62,12 @@ const generateWater = function (map, mapProp) {
 
                 if (distance <= radius + variation) {
                     map.ground[y][x] = randomChance(0.5)
-                        ? tiles.TILES.WATER
-                        : tiles.TILES.WATER_ALT;
+                        ? TILES.WATER
+                        : TILES.WATER_ALT;
 
                     map.object[y][x] = null;
                 } else if (distance <= radius + 1.3) {
-                    map.ground[y][x] = tiles.TILES.SAND;
+                    map.ground[y][x] = TILES.SAND;
                 }
             }
         }
@@ -97,22 +97,52 @@ const generateTrees = function (map, mapProp) {
                 if (!randomChance(0.65)) continue;
 
                 if (
-                    map.ground[y][x] === tiles.TILES.WATER ||
-                    map.ground[y][x] === tiles.TILES.WATER_ALT ||
-                    map.ground[y][x] === tiles.TILES.SAND
+                    map.ground[y][x] === TILES.WATER ||
+                    map.ground[y][x] === TILES.WATER_ALT ||
+                    map.ground[y][x] === TILES.SAND
                 ) {
                     continue;
                 }
 
                 const treeTypes = [
-                    tiles.TILES.TREE,
-                    tiles.TILES.TREE_FLOWER,
-                    tiles.TILES.TREE_ORANGE,
-                    tiles.TILES.PINE_TREE,
+                    TILES.TREE,
+                    TILES.TREE_FLOWER,
+                    TILES.TREE_ORANGE,
+                    TILES.PINE_TREE,
                 ];
 
                 map.object[y][x] =
                     treeTypes[randomInteger(0, treeTypes.length - 1)];
+            }
+        }
+    }
+};
+
+const generateDetails = function (map, mapProp) {
+    const { mapHeight, mapWidth } = mapProp;
+
+    console.log(map.object[0][0]);
+
+    for (let y = 0; y < mapHeight; y++) {
+        for (let x = 0; x < mapWidth; x++) {
+            if (map.object[y][x] !== null) continue;
+
+            if (
+                map.ground[y][x] === TILES.WATER ||
+                map.ground[y][x] === TILES.WATER_ALT ||
+                map.ground[y][x] === TILES.SAND
+            ) {
+                continue;
+            }
+
+            if (randomChance(0.035)) {
+                map.object[y][x] = TILES.ROCK;
+            } else if (randomChance(0.06)) {
+                const bushes = [TILES.BUSH, TILES.BUSH_ALT, TILES.FLOWER_BUSH];
+
+                map.object[y][x] = bushes[randomInteger(0, bushes.length - 1)];
+            } else if (randomChance(0.01)) {
+                map.object[y][x] = TILES.MUSHROOM;
             }
         }
     }
@@ -124,6 +154,7 @@ const generateMap = function (mapProperty) {
     generateGrass(map, mapProperty);
     generateWater(map, mapProperty);
     generateTrees(map, mapProperty);
+    generateDetails(map, mapProperty);
 
     return map;
 };
