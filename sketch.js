@@ -28,6 +28,9 @@ const setup = function () {
         width: 10,
         height: 30,
         speed: 250,
+        direction: 0,
+        frame: 0,
+        frameTimer: 0,
     };
 
     const mapProp = {
@@ -76,20 +79,47 @@ const update = function (world) {
 
     const { man, camera, mapProp, source } = world;
 
+    let isMoving = false;
+
     if (r.IsKeyDown(r.KEY_RIGHT)) {
         man.x += man.speed * delta;
+        man.direction = 2;
+        isMoving = true;
     }
 
     if (r.IsKeyDown(r.KEY_LEFT)) {
         man.x -= man.speed * delta;
+        man.direction = 1;
+        isMoving = true;
     }
 
     if (r.IsKeyDown(r.KEY_UP)) {
         man.y -= man.speed * delta;
+        man.direction = 3;
+        isMoving = true;
     }
 
     if (r.IsKeyDown(r.KEY_DOWN)) {
         man.y += man.speed * delta;
+        man.direction = 4;
+        isMoving = true;
+    }
+
+    if (isMoving) {
+        man.frameTimer += delta;
+
+        if (man.frameTimer >= 0.15) {
+            man.frame++;
+
+            if (man.frame >= 4) {
+                man.frame = 0;
+            }
+
+            man.frameTimer = 0;
+        }
+    } else {
+        man.frame = 0;
+        man.frameTimer = 0;
     }
 
     const worldWidth = mapProp.mapWidth * source.tileSize;
@@ -156,8 +186,8 @@ const draw = function (world) {
 
     drawMap(map, mapProp, source, tileset);
     const sourceRec = {
-        x: 260,
-        y: 0,
+        x: 260 + man.frame * 280,
+        y: man.direction * 256,
         width: 200,
         height: 256,
     };
